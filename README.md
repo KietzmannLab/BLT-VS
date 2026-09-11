@@ -25,6 +25,10 @@ If you use these networks in your work, please cite this repository as follows:
 - **Imagenet - non_bio_unroll - 6** (default): This model outputs 1000-way class logits over 6 timesteps. 
 - **Ecoset - bio_unroll - 12**: This model output 565-way class logits over 8 timesteps when the information from input reaches readout.
 
+> **Implementation note:** In the released Imagenet non-bio checkpoint, the long-range V4→V1 top-down skip connection is not activated because of legacy connection routing, despite `skip_connections=True`. The V1→V4 bottom-up skip and adjacent-area top-down connections remain active. This behavior is retained for compatibility with the released weights.
+>
+> The released Ecoset bio-unrolled checkpoint uses `skip_connections=True`; other connection ablations are not supported or validated.
+
 These models are available through HuggingFace - https://huggingface.co/novelmartis/blt_vs_model - and are pulled from there for evaluation. These models have classification accuracies comparable to ResNet-50 and [CORNet-S](https://github.com/dicarlolab/CORnet) trained with the same pipeline. 
 
 | Model Name       | Dataset   | Top-1 Accuracy (%) | FLOPs (Giga) | Parameters (M) | BrainScore (30/01/25) |
@@ -224,4 +228,3 @@ Below is a summary of the estimated average number of pyramidal neurons (or equi
 - Focus is on relay neurons (P and M cells) that carry visual information to the cortex.
 #### Ganglion Cells in Retina:
 - Counting retinal ganglion cells (P and M cells), which are the output neurons of the retina transmitting visual signals to the brain.
-
